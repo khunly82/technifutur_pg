@@ -1,11 +1,13 @@
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import create_session
+from dotenv import load_dotenv
+import os
 
 from models import Base
+load_dotenv()
 
 
-url = 'postgresql://odoo:Test1234=@localhost:5433/postgres'
-# url = 'postgresql://postgres:postgres@localhost:5432/postgres'
+url = os.getenv('DB_URL')
 engine = create_engine(url=url)
 Base.metadata.create_all(bind=engine)
 
